@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adu Rayu - Lyrics</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #100b20, #25143d, #100b20);
+    font-family: Arial, sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    color: #d88aff;
+    animation: float 8s linear infinite;
+    opacity: .6;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: .8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.player {
+    width: 90%;
+    max-width: 390px;
+    padding: 30px 23px;
+    border: 1px solid #744b9b;
+    border-radius: 25px;
+    background: rgba(28, 18, 48, .88);
+    box-shadow: 0 0 45px #9d42cf44;
+    text-align: center;
+    z-index: 2;
+    backdrop-filter: blur(15px);
+}
+
+.cover {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #d58aff, #49236e, #160d2c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    box-shadow: 0 0 35px #b45bff66;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 15px #b45bff55; }
+    to { box-shadow: 0 0 45px #d58affaa; }
+}
+
+h1 {
+    font-size: 27px;
+    letter-spacing: 4px;
+    color: #f1c5ff;
+    margin-bottom: 8px;
+}
+
+.artist {
+    font-size: 13px;
+    color: #b9a5ca;
+    margin-bottom: 28px;
+}
+
+.lyrics {
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 15px 0;
+}
+
+#lyric {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 1.6;
+    color: #fff;
+    transition: .4s;
+}
+
+#lyric.show {
+    animation: appear .6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.counter {
+    color: #b995d8;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.progress {
+    width: 100%;
+    height: 5px;
+    background: #49345f;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+#bar {
+    height: 100%;
+    width: 0%;
+    background: #d58aff;
+    transition: .4s;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    color: white;
+    transition: .2s;
+}
+
+.control {
+    background: transparent;
+    font-size: 24px;
+}
+
+.play {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d58aff, #8a42c3);
+    font-size: 23px;
+    box-shadow: 0 0 20px #c36aff66;
+}
+
+button:active {
+    transform: scale(.9);
+}
+
+.restart {
+    margin-top: 23px;
+    background: transparent;
+    color: #c9a4e6;
+    font-size: 12px;
+}
+
+.footer {
+    margin-top: 20px;
+    font-size: 10px;
+    color: #8e779f;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="player">
+
+    <div class="cover">♡</div>
+
+    <h1>ADU RAYU</h1>
+    <p class="artist">Lagu Glenn Fredly, Tulus, dan Yovie Widianto ‧ 2019</p>
+
+    <div class="lyrics">
+        <div id="lyric">Tekan tombol play untuk memulai ♡</div>
+    </div>
+
+    <div class="counter" id="counter">0 / 12</div>
+
+    <div class="progress">
+        <div id="bar"></div>
+    </div>
+
+    <div class="controls">
+        <button class="control" onclick="previous()">⏮</button>
+        <button class="play" id="play" onclick="next()">▶</button>
+        <button class="control" onclick="next()">⏭</button>
+    </div>
+
+    <button class="restart" onclick="restart()">↻ RESTART LYRICS</button>
+
+    <div class="footer">MADE WITH @RADITYADRMWN ★♡</div>
+
+</div>
+
+<script>
+const lyrics = [
+    "Aku ingin dirimu",
+    "(aku ingin dirimu)",
+    "Tetap jadi milikku",
+    "(jangan ulangi ragu)",
+    "Bersamaku mulai hari baru",
+    "Hilang ruang untuk cinta yang lain",
+
+    "Aku ingin dirimu",
+    "(aku ingin dirimu)",
+    "Yang menjadi milikku",
+    "(setengah jalanmu denganku)",
+    "Bersamaku mulai hari ini",
+    "Hilang ruang untuk cinta yang lain"
+];
+
+let index = -1;
+
+const lyric = document.getElementById("lyric");
+const counter = document.getElementById("counter");
+const bar = document.getElementById("bar");
+const play = document.getElementById("play");
+
+function showLyric() {
+    if (index < 0) return;
+
+    lyric.classList.remove("show");
+
+    void lyric.offsetWidth;
+
+    lyric.innerText = lyrics[index];
+    lyric.classList.add("show");
+
+    counter.innerText = (index + 1) + " / " + lyrics.length;
+
+    bar.style.width =
+        ((index + 1) / lyrics.length * 100) + "%";
+
+    play.innerText = index === lyrics.length - 1 ? "↻" : "▶";
+}
+
+function next() {
+    if (index >= lyrics.length - 1) {
+        index = -1;
+        lyric.innerText = "Lagu selesai ♡";
+        counter.innerText = "12 / 12";
+        bar.style.width = "100%";
+        play.innerText = "▶";
+        return;
+    }
+
+    index++;
+    showLyric();
+}
+
+function previous() {
+    if (index > 0) {
+        index--;
+        showLyric();
+    }
+}
+
+function restart() {
+    index = -1;
+    lyric.innerText = "Tekan tombol play untuk memulai ♡";
+    counter.innerText = "0 / 12";
+    bar.style.width = "0%";
+    play.innerText = "▶";
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerText = Math.random() > .5 ? "♡" : "✦";
+
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (12 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+
+    document.getElementById("particles").appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
